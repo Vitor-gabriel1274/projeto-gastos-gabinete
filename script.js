@@ -9,10 +9,21 @@ const canvas = el("grafico"), ctx = canvas.getContext("2d");
 
 let deputados = [], selecionado = null, requisicao = 0;
 
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+
 async function pegarJSON(url){
-  const r = await fetch(url, {headers:{Accept:"application/json"}});
-  if(!r.ok) throw new Error("HTTP " + r.status);
-  return r.json();
+  let ultimoErro;
+  for(let tentativa = 0; tentativa < 5; tentativa++){
+    try{
+      const r = await fetch(url, {headers:{Accept:"application/json"}});
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return await r.json();
+    }catch(e){
+      ultimoErro = e;
+      await esperar(700 * (tentativa + 1));
+    }
+  }
+  throw ultimoErro;
 }
 
 async function carregarDeputados(){
