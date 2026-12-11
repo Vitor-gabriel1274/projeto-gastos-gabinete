@@ -18,7 +18,7 @@ async function pegarJSON(url){
 async function carregarDeputados(){
   contagemEl.textContent = "Carregando deputados...";
   try{
-    const j = await pegarJSON(`${API}/deputados?itens=100&ordem=ASC&ordenarPor=nome`);
+    const j = await pegarJSON(`${API}/deputados?itens=100&ordenarPor=nome`);
     let dados = j.dados;
     const prox = (j.links || []).find(l => l.rel === "next");
     if(prox){
@@ -75,7 +75,7 @@ async function carregarGastos(){
   el("total").textContent = ""; el("legenda").innerHTML = "";
   ctx.clearRect(0,0,canvas.width,canvas.height);
   try{
-    let url = `${API}/deputados/${d.id}/despesas?ano=${ano}&itens=100&ordem=ASC&ordenarPor=ano`;
+    let url = `${API}/deputados/${d.id}/despesas?ano=${ano}&itens=100`;
     const porTipo = {};
     let paginas = 0;
     while(url && paginas < 30){
