@@ -18,18 +18,11 @@ async function pegarJSON(url){
 async function carregarDeputados(){
   contagemEl.textContent = "Carregando deputados...";
   try{
-    const j = await pegarJSON(`${API}/deputados?itens=100&ordenarPor=nome`);
-    let dados = j.dados;
-    const prox = (j.links || []).find(l => l.rel === "next");
-    if(prox){
-      const j2 = await pegarJSON(prox.href);
-      dados = dados.concat(j2.dados);
-      let p = (j2.links || []).find(l => l.rel === "next");
-      while(p){
-        const j3 = await pegarJSON(p.href);
-        dados = dados.concat(j3.dados);
-        p = (j3.links || []).find(l => l.rel === "next");
-      }
+    let dados = [];
+    for(let pagina = 1; pagina <= 10; pagina++){
+      const j = await pegarJSON(`${API}/deputados?itens=100&ordenarPor=nome&pagina=${pagina}`);
+      dados = dados.concat(j.dados);
+      if(j.dados.length < 100) break;
     }
     deputados = dados;
     [...new Set(deputados.map(d => d.siglaUf))].sort().forEach(uf => {
@@ -75,15 +68,12 @@ async function carregarGastos(){
   el("total").textContent = ""; el("legenda").innerHTML = "";
   ctx.clearRect(0,0,canvas.width,canvas.height);
   try{
-    let url = `${API}/deputados/${d.id}/despesas?ano=${ano}&itens=100`;
     const porTipo = {};
-    let paginas = 0;
-    while(url && paginas < 30){
-      const j = await pegarJSON(url);
+    for(let pagina = 1; pagina <= 40; pagina++){
+      const j = await pegarJSON(`${API}/deputados/${d.id}/despesas?ano=${ano}&itens=100&pagina=${pagina}`);
       if(minha !== requisicao) return;
       j.dados.forEach(x => { porTipo[x.tipoDespesa] = (porTipo[x.tipoDespesa] || 0) + x.valorLiquido; });
-      const n = (j.links || []).find(l => l.rel === "next");
-      url = n ? n.href : null; paginas++;
+      if(j.dados.length < 100) break;
     }
     const itens = Object.entries(porTipo).map(([nome,valor]) => ({nome,valor}))
       .filter(i => i.valor > 0).sort((a,b) => b.valor - a.valor);
