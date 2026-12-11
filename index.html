@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Gastos de Gabinete | Câmara dos Deputados</title>
+  <meta name="description" content="Veja onde o dinheiro público é gasto por cada deputado federal, com dados abertos da Câmara.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-conteudo">
+      <h1>Painel de Gastos de Gabinete</h1>
+      <p>Descubra onde cada deputado federal gasta a cota parlamentar. Dados abertos da Câmara dos Deputados.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="lista" aria-label="Lista de deputados">
+      <div class="filtros">
+        <label for="busca">Buscar deputado</label>
+        <input id="busca" type="search" placeholder="Digite o nome..." autocomplete="off">
+        <label for="uf">Estado</label>
+        <select id="uf"><option value="">Todos</option></select>
+      </div>
+      <p id="contagem" class="contagem" aria-live="polite"></p>
+      <ul id="deputados" class="cards"></ul>
+    </section>
+
+    <section class="detalhe" aria-label="Gastos do deputado selecionado">
+      <div id="vazio" class="vazio">
+        <p>Selecione um deputado na lista para ver o gráfico de gastos.</p>
+      </div>
+      <div id="painel" hidden>
+        <div class="perfil">
+          <img id="perfil-foto" alt="">
+          <div>
+            <h2 id="perfil-nome"></h2>
+            <p id="perfil-info"></p>
+          </div>
+        </div>
+        <div class="controle-ano">
+          <label for="ano">Ano</label>
+          <select id="ano">
+            <option>2026</option><option selected>2025</option><option>2024</option><option>2023</option>
+          </select>
+        </div>
+        <p id="total" class="total"></p>
+        <p id="status" class="status" aria-live="polite"></p>
+        <canvas id="grafico" width="560" height="320" aria-label="Gráfico de gastos por tipo"></canvas>
+        <ul id="legenda" class="legenda"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Fonte: <a href="https://dadosabertos.camara.leg.br/" target="_blank" rel="noopener">Dados Abertos da Câmara dos Deputados</a>. Projeto Integrador Final.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
